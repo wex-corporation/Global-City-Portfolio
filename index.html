@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!-- Build Version: 2026-02-18 22:00 -->
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Heaton Model 글로벌 부동산 포트폴리오를 논문 기반으로 검증하고 시뮬레이션하는 웹서비스">
+  <meta name="theme-color" content="#0b2d2a">
+  <title>Global City Portfolio Lab</title>
+
+  <meta property="og:title" content="Global City Portfolio Lab">
+  <meta property="og:description" content="논문 검증, 데이터 탐색, 3억원 투자 시뮬레이션">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div>
+        <p class="eyebrow">GLOBAL REAL ESTATE AI</p>
+        <h1 class="brand">Global City Portfolio Lab</h1>
+      </div>
+      <button class="ghost-btn" id="header-plan-btn" type="button">Free</button>
+    </header>
+
+    <main class="main-content">
+      <section id="tab-evidence" class="tab-page is-active" aria-label="Evidence tab">
+        <section class="hero-block">
+          <p class="headline">논문 근거를 실제 투자 의사결정으로 연결합니다.</p>
+          <p class="sub-copy">Heaton Model 기반 글로벌 5도시 x 5섹터 포트폴리오 검증 대시보드</p>
+        </section>
+
+        <section class="metric-grid" id="evidence-metrics"></section>
+
+        <section class="panel">
+          <div class="section-row">
+            <h2 class="section-title">도시별 배분 비율 (논문 표 3-7)</h2>
+            <span class="meta-note">원문 표 수치 기반</span>
+          </div>
+          <div id="city-allocation-list" class="allocation-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-row">
+            <h2 class="section-title">섹터별 비중 (논문 표 3-8)</h2>
+            <span class="meta-note">리테일/주거 비중이 가장 큼</span>
+          </div>
+          <div id="sector-allocation-list" class="allocation-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-row">
+            <h2 class="section-title">성과 비교 (논문 표 4-2)</h2>
+            <span class="meta-note">Heaton vs 균등투자</span>
+          </div>
+          <div id="performance-cards" class="compare-cards"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-row">
+            <h2 class="section-title">기간 분할 검증 (논문 표 4-3 / 4-4)</h2>
+            <span class="meta-note">훈련 이후 연도 테스트</span>
+          </div>
+          <div class="table-wrap">
+            <table id="validation-table" class="data-table"></table>
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-explorer" class="tab-page" aria-label="Explorer tab">
+        <section class="hero-block">
+          <p class="headline">MSCI + WRC 데이터 탐색</p>
+          <p class="sub-copy" id="explorer-meta-copy">Free 플랜은 최근 5개년 미리보기만 제공됩니다.</p>
+        </section>
+
+        <section class="panel">
+          <div class="filter-grid">
+            <label class="stacked-label" for="explorer-city-filter">City</label>
+            <select id="explorer-city-filter"></select>
+
+            <label class="stacked-label" for="explorer-sector-filter">Sector</label>
+            <select id="explorer-sector-filter"></select>
+
+            <label class="stacked-label" for="explorer-year-start">Start Year</label>
+            <select id="explorer-year-start"></select>
+
+            <label class="stacked-label" for="explorer-year-end">End Year</label>
+            <select id="explorer-year-end"></select>
+          </div>
+          <div class="section-row compact-top">
+            <button class="text-link" id="explorer-reset-filters" type="button">필터 초기화</button>
+            <button class="text-link" id="explorer-export-btn" type="button">CSV 다운로드</button>
+          </div>
+        </section>
+
+        <section class="metric-grid compact-grid">
+          <article class="metric-card">
+            <p class="metric-label">표시 레코드</p>
+            <p class="metric-value" id="explorer-count">-</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">평균 수익률</p>
+            <p class="metric-value" id="explorer-avg-return">-</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">수익률 변동성</p>
+            <p class="metric-value" id="explorer-avg-vol">-</p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-row">
+            <h2 class="section-title">연도별 평균 수익률 추이</h2>
+            <span class="meta-note">필터 기준 집계</span>
+          </div>
+          <div id="explorer-trend" class="trend-chart"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-row">
+            <h2 class="section-title">원천 데이터 프리뷰</h2>
+            <span class="meta-note" id="explorer-table-note">유료 열은 잠금 처리</span>
+          </div>
+          <div class="table-wrap">
+            <table id="explorer-table" class="data-table"></table>
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-simulator" class="tab-page" aria-label="Simulator tab">
+        <section class="hero-block">
+          <p class="headline">포트폴리오 시뮬레이터</p>
+          <p class="sub-copy">기본 투자금 3억원, 전략별 위험-수익 비교</p>
+        </section>
+
+        <section class="panel">
+          <div class="sim-grid">
+            <label class="stacked-label" for="sim-budget">초기 투자금 (KRW)</label>
+            <input id="sim-budget" type="number" min="10000000" step="1000000" value="300000000">
+
+            <label class="stacked-label" for="sim-strategy">전략</label>
+            <select id="sim-strategy">
+              <option value="thesis">논문 Heaton 배분</option>
+              <option value="equal">균등 배분</option>
+              <option value="minvol">저변동 가중</option>
+            </select>
+
+            <label class="stacked-label" for="sim-train-start">학습 시작 연도</label>
+            <select id="sim-train-start"></select>
+
+            <label class="stacked-label" for="sim-train-end">학습 종료 연도</label>
+            <select id="sim-train-end"></select>
+
+            <label class="stacked-label" for="sim-horizon">투자 기간 (년)</label>
+            <select id="sim-horizon">
+              <option value="1">1년</option>
+              <option value="3" selected>3년</option>
+              <option value="5">5년</option>
+            </select>
+
+            <label class="stacked-label" for="sim-runs">시뮬레이션 횟수</label>
+            <select id="sim-runs">
+              <option value="1000">1,000 (Free)</option>
+              <option value="5000">5,000 (Pro)</option>
+              <option value="10000">10,000 (Pro)</option>
+            </select>
+          </div>
+          <div class="section-row compact-top">
+            <button class="primary-btn" id="sim-run-btn" type="button">시뮬레이션 실행</button>
+          </div>
+        </section>
+
+        <section class="panel" id="sim-stress-panel">
+          <div class="section-row">
+            <h2 class="section-title">Stress Test (Pro)</h2>
+            <button class="text-link" id="sim-open-paywall" type="button">잠금 해제</button>
+          </div>
+          <div class="stress-grid">
+            <label class="stacked-label" for="sim-shock-range">시장 충격</label>
+            <input id="sim-shock-range" type="range" min="-20" max="20" value="0" step="1">
+            <p class="meta-note" id="sim-shock-value">0%</p>
+          </div>
+        </section>
+
+        <section class="metric-grid" id="sim-metrics"></section>
+
+        <section class="panel">
+          <div class="section-row">
+            <h2 class="section-title">배분 결과</h2>
+            <span class="meta-note" id="sim-allocation-note"></span>
+          </div>
+          <div class="table-wrap">
+            <table id="sim-allocation-table" class="data-table"></table>
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-pricing" class="tab-page" aria-label="Pricing tab">
+        <section class="hero-block">
+          <p class="headline">Free + Pro 수익화 구조</p>
+          <p class="sub-copy">고가 원천데이터(구매비용 3억원) 기반 서비스 정책</p>
+        </section>
+
+        <section class="pricing-grid">
+          <article class="plan-card free">
+            <p class="eyebrow">FREE</p>
+            <h2>체험 플랜</h2>
+            <ul>
+              <li>최근 5개년 데이터 프리뷰</li>
+              <li>논문 성과 요약 대시보드</li>
+              <li>기본 시뮬레이션 (1,000회)</li>
+              <li>상위 배분 결과 5개만 공개</li>
+            </ul>
+          </article>
+
+          <article class="plan-card pro">
+            <p class="eyebrow">PRO</p>
+            <h2>리서치 플랜</h2>
+            <ul>
+              <li>2005-2022 전체 히스토리</li>
+              <li>모든 변수 열람 + CSV 다운로드</li>
+              <li>Stress Test / 고급 시뮬레이션</li>
+              <li>전체 배분 결과 및 팩터 분해</li>
+            </ul>
+            <div class="button-row">
+              <button class="primary-btn" id="pricing-upgrade" type="button">Pro 활성화(데모)</button>
+              <button class="ghost-btn" id="pricing-downgrade" type="button">Free로 복귀</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title">Data Rights & Notice</h2>
+          <ul class="legal-list">
+            <li>원천 데이터는 상업적 재배포 금지 정책을 기준으로 설계됩니다.</li>
+            <li>Free 플랜은 샘플 지표 중심, Pro 플랜은 상세 지표/다운로드 제공 방식입니다.</li>
+            <li>B2B/기관용은 별도 라이선스 계약으로 확장 가능합니다.</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-tabs" aria-label="Bottom tabs">
+      <button class="tab-btn is-active" data-tab-target="evidence">Evidence</button>
+      <button class="tab-btn" data-tab-target="explorer">Explorer</button>
+      <button class="tab-btn" data-tab-target="simulator">Simulator</button>
+      <button class="tab-btn" data-tab-target="pricing">Pricing</button>
+    </nav>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+
+  <section id="paywall-modal" class="paywall-modal hidden" aria-label="Paywall">
+    <header class="section-row">
+      <h2>Global City Portfolio Pro</h2>
+      <button class="icon-btn" id="paywall-close" aria-label="닫기" type="button">×</button>
+    </header>
+    <p id="paywall-context" class="sub-copy">잠금된 고급 데이터/시뮬레이션 기능입니다.</p>
+    <div class="paywall-grid">
+      <article>
+        <p class="eyebrow">FULL DATA</p>
+        <p>2005-2022 전체 연도와 세부 변수 열람</p>
+      </article>
+      <article>
+        <p class="eyebrow">ADVANCED LAB</p>
+        <p>Stress Test, 10,000회 시뮬레이션, 전체 배분표</p>
+      </article>
+      <article>
+        <p class="eyebrow">EXPORT</p>
+        <p>CSV 다운로드 및 보고서 연결</p>
+      </article>
+    </div>
+    <div class="button-row">
+      <button class="primary-btn" id="paywall-upgrade" type="button">Pro 활성화(데모)</button>
+      <button class="ghost-btn" id="paywall-cancel" type="button">나중에</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+
+</html>

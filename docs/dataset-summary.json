@@ -1,0 +1,38 @@
+{
+  "build": {
+    "generated_at": "2026-02-18T13:52:42+00:00",
+    "record_count": 450,
+    "year_min": 2005,
+    "year_max": 2022
+  },
+  "dataQuality": {
+    "anomalyFixes": [],
+    "coverage": {
+      "LONDON::HOTEL": 18,
+      "LONDON::LOGISTICS": 18,
+      "LONDON::OFFICE": 18,
+      "LONDON::RESIDENTIAL": 18,
+      "LONDON::RETAIL": 18,
+      "NEW_YORK::HOTEL": 18,
+      "NEW_YORK::LOGISTICS": 18,
+      "NEW_YORK::OFFICE": 18,
+      "NEW_YORK::RESIDENTIAL": 18,
+      "NEW_YORK::RETAIL": 18,
+      "PARIS::HOTEL": 18,
+      "PARIS::LOGISTICS": 18,
+      "PARIS::OFFICE": 18,
+      "PARIS::RESIDENTIAL": 18,
+      "PARIS::RETAIL": 18,
+      "SEOUL::HOTEL": 18,
+      "SEOUL::LOGISTICS": 18,
+      "SEOUL::OFFICE": 18,
+      "SEOUL::RESIDENTIAL": 18,
+      "SEOUL::RETAIL": 18,
+      "TOKYO::HOTEL": 18,
+      "TOKYO::LOGISTICS": 18,
+      "TOKYO::OFFICE": 18,
+      "TOKYO::RESIDENTIAL": 18,
+      "TOKYO::RETAIL": 18
+    }
+  }
+}
